@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jersey Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <!-- PayPal SDK (Sandbox by default). Replace 'sb' with your LIVE client-id in README step. -->
+  <script id="paypal-sdk" src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD" defer></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo">🏆</span>
+        <h1>Jersey Store</h1>
+      </div>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn" aria-label="Open cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h2>Fresh Kits. Better Prices.</h2>
+        <p>Authentic-inspired football jerseys. Limited drops. Worldwide shipping.</p>
+        <a href="#shop" class="btn-primary">Shop now</a>
+      </div>
+      <img class="hero-img" src="assets/home.png" alt="Home jersey"/>
+    </div>
+  </section>
+
+  <main id="shop" class="container">
+    <h3 class="section-title">Featured Jerseys</h3>
+    <div id="productGrid" class="grid"></div>
+  </main>
+
+  <section id="about" class="container about">
+    <h3 class="section-title">About Us</h3>
+    <p>Your go-to store for quality jerseys at fair prices. Secure checkout with PayPal, easy returns, and responsive support.</p>
+  </section>
+
+  <section id="contact" class="container contact">
+    <h3 class="section-title">Contact</h3>
+    <p>Questions or bulk orders? Email <a href="mailto:orders@yourstore.com">orders@yourstore.com</a> or message us on Instagram.</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Jersey Store — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h4>Your Cart</h4>
+      <button id="closeCartBtn" aria-label="Close cart">✖</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <div class="row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="row"><span>Shipping</span><span id="shipping">$0.00</span></div>
+      <div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+      <button id="checkoutBtn" class="btn-primary">Checkout</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Checkout</h4>
+        <button id="closeCheckoutBtn" aria-label="Close checkout">✖</button>
+      </div>
+      <div class="modal-body">
+        <p>Complete your order securely with PayPal.</p>
+        <div id="paypal-button-container"></div>
+        <div id="paymentStatus" class="status"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
